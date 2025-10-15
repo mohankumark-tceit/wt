@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="crudApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple AngularJS + Node + MongoDB CRUD</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl">
+
+  <h2>Simple CRUD App</h2>
+
+  <form ng-submit="addUser()">
+    <input type="text" ng-model="user.name" placeholder="Name" required>
+    <input type="email" ng-model="user.email" placeholder="Email" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <h3>User List</h3>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+    <tr ng-repeat="u in users">
+      <td>
+        <input type="text" ng-model="u.name">
+      </td>
+      <td>
+        <input type="text" ng-model="u.email">
+      </td>
+      <td>
+        <button ng-click="updateUser(u)">Update</button>
+        <button ng-click="deleteUser(u._id)">Delete</button>
+      </td>
+    </tr>
+  </table>
+
+  <script>
+    const app = angular.module('crudApp', []);
+
+    app.controller('MainCtrl', function($scope, $http) {
+      const api = 'http://localhost:3000/api/users';
+
+      // Get all users
+      $scope.getUsers = function() {
+        $http.get(api).then(res => {
+          $scope.users = res.data;
+        });
+      };
+
+      // Add new user
+      $scope.addUser = function() {
+        $http.post(api, $scope.user).then(() => {
+          $scope.user = {};
+          $scope.getUsers();
+        });
+      };
+
+      // Update user
+      $scope.updateUser = function(user) {
+        $http.put(`${api}/${user._id}`, user).then(() => {
+          alert('Updated!');
+        });
+      };
+
+      // Delete user
+      $scope.deleteUser = function(id) {
+        $http.delete(`${api}/${id}`).then(() => {
+          $scope.getUsers();
+        });
+      };
+
+      $scope.getUsers();
+    });
+  </script>
+</body>
+</html>

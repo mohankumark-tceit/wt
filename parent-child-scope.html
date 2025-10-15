@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Parent and Child Scope Example</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+
+  <div ng-controller="ParentCtrl">
+    <h2>👨 Parent Controller</h2>
+    <p>Parent Name: <input type="text" ng-model="parentName"></p>
+    <p>Parent Scope: {{ parentName }}</p>
+
+    <div ng-controller="ChildCtrl">
+      <h3>👶 Child Controller</h3>
+      <p>Child sees Parent Name: {{ parentName }}</p>
+      <p>Child Name: <input type="text" ng-model="childName"></p>
+      <p>Child Scope: {{ childName }}</p>
+    </div>
+  </div>
+
+  <script>
+    var app = angular.module("myApp", []);
+
+    app.controller("ParentCtrl", function($scope) {
+      $scope.parentName = "Mr. Parent";
+    });
+
+    app.controller("ChildCtrl", function($scope) {
+      $scope.childName = "Little Child";
+    });
+  </script>
+</body>
+</html>

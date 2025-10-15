@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Display XML Data</title>
+</head>
+<body>
+  <h2>Student Details</h2>
+  <table border="1" id="studentTable">
+    <tr>
+      <th>Name</th>
+      <th>Reg No</th>
+      <th>Course</th>
+    </tr>
+  </table>
+
+  <script>
+    fetch('data.xml')
+      .then(response => response.text())
+      .then(data => {
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(data, "text/xml");
+        const students = xml.getElementsByTagName("student");
+
+        const table = document.getElementById("studentTable");
+
+        for (let student of students) {
+          let row = table.insertRow();
+          row.insertCell(0).textContent = student.getElementsByTagName("name")[0].textContent;
+          row.insertCell(1).textContent = student.getElementsByTagName("regno")[0].textContent;
+          row.insertCell(2).textContent = student.getElementsByTagName("course")[0].textContent;
+        }
+      })
+      .catch(err => console.error('Error loading XML:', err));
+  </script>
+</body>
+</html>

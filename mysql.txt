@@ -1,0 +1,36 @@
+const express = require('express');
+const mysql = require('mysql2');
+const cors = require('cors');
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+
+// MySQL connect
+const db = mysql.createConnection({ host: 'localhost', user: 'root', password: '', database: 'cruddb' });
+db.connect(() => console.log('✅ MySQL Connected'));
+
+// Create table if not exists
+db.query('CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), email VARCHAR(50))');
+
+// Create
+app.post('/api/users', (req, res) => {
+  db.query('INSERT INTO users SET ?', req.body, (err, result) => res.send(result));
+});
+
+// Read
+app.get('/api/users', (req, res) => {
+  db.query('SELECT * FROM users', (err, rows) => res.send(rows));
+});
+
+// Update
+app.put('/api/users/:id', (req, res) => {
+  db.query('UPDATE users SET ? WHERE id=?', [req.body, req.params.id], (err, result) => res.send(result));
+});
+
+// Delete
+app.delete('/api/users/:id', (req, res) => {
+  db.query('DELETE FROM users WHERE id=?', req.params.id, (err, result) => res.send(result));
+});
+
+app.listen(3000, () => console.log('🚀 Server on http://localhost:3000'));

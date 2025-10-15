@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student>
+    <name>Mohan Kumar</name>
+    <regno>23039177</regno>
+    <course>Computer Science</course>
+  </student>
+  <student>
+    <name>Priya Sharma</name>
+    <regno>23039178</regno>
+    <course>Information Technology</course>
+  </student>
+</students>

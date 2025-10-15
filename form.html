@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple AngularJS Form Validation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input.ng-invalid.ng-touched {
+      border-color: red;
+      background-color: #ffe6e6;
+    }
+
+    input.ng-valid.ng-touched {
+      border-color: green;
+      background-color: #e6ffe6;
+    }
+
+    small {
+      color: red;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body ng-controller="FormCtrl">
+
+  <div class="form-container">
+    <h2>Register</h2>
+
+    <form name="userForm" novalidate>
+
+      <!-- Name -->
+      <label>Name:</label>
+      <input type="text" name="name" ng-model="user.name" ng-minlength="3" required>
+      <small ng-show="userForm.name.$touched && userForm.name.$error.required">
+        Name is required.
+      </small>
+      <small ng-show="userForm.name.$touched && userForm.name.$error.minlength">
+        Name must be at least 3 letters.
+      </small>
+
+      <!-- Age -->
+<label>Age:</label>
+<input type="number" name="age" ng-model="user.age" min="1" required>
+<small ng-show="userForm.age.$touched && userForm.age.$error.required">
+  Age is required.
+</small>
+<small ng-show="userForm.age.$touched && userForm.age.$error.min">
+  Age must be a positive number.
+</small>
+
+
+      <!-- Email -->
+      <label>Email:</label>
+      <input type="email" name="email" ng-model="user.email" required>
+      <small ng-show="userForm.email.$touched && userForm.email.$error.required">
+        Email is required.
+      </small>
+      <small ng-show="userForm.email.$touched && userForm.email.$error.email">
+        Invalid email format.
+      </small>
+
+      <!-- Password -->
+      <label>Password:</label>
+      <input type="password" name="password" ng-model="user.password" ng-minlength="5" required>
+      <small ng-show="userForm.password.$touched && userForm.password.$error.required">
+        Password is required.
+      </small>
+      <small ng-show="userForm.password.$touched && userForm.password.$error.minlength">
+        Password must be at least 5 characters.
+      </small>
+
+      <!-- Submit -->
+      <button type="submit" ng-disabled="userForm.$invalid">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    var app = angular.module("myApp", []);
+    app.controller("FormCtrl", function($scope) {
+      $scope.user = {};
+    });
+  </script>
+
+</body>
+</html>
+
+var app=angular.module(",[]");
+app.controller("myctrl",function($scope){
+  $scope.user={};
+});
